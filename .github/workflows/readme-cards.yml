@@ -19,7 +19,7 @@ concurrency:
 # Colours come from the profile picture:
 #   duck yellow f2c14e · headphone blue 6f9bd9 / 4a7fd0 · plant green 4f7a3f · cream d8d2c2 / fffaf0
 env:
-  STATS_BASE: hide_rank=true&show_icons=true&include_all_commits=true&count_private=true&role=OWNER,ORGANIZATION_MEMBER&custom_title=GitHub%20activity&border_radius=12
+  STATS_BASE: hide_rank=true&show_icons=true&include_all_commits=true&count_private=true&role=OWNER,ORGANIZATION_MEMBER&custom_title=GitHub%20activity&border_radius=12&card_width=495
   STATS_DARK: bg_color=161b22&border_color=30363d&title_color=f2c14e&text_color=d8d2c2&icon_color=6f9bd9
   STATS_LIGHT: bg_color=fffaf0&border_color=efe3bf&title_color=4f7a3f&text_color=3d4a5c&icon_color=4a7fd0
   STREAK_BASE: mode=daily&border_radius=12
