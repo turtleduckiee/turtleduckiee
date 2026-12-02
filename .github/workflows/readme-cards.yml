@@ -33,7 +33,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&include_all_commits=true&count_private=true&custom_title=GitHub%20activity&hide_rank=true&bg_color=192b26&title_color=f3c76d&text_color=e0ebe4&border_color=37544a&border_radius=12
+          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&include_all_commits=true&count_private=true&custom_title=GitHub%20activity&hide_rank=true&bg_color=fff8d8&title_color=344735&text_color=364f67&icon_color=6f9bc6&border_color=e4d494&border_radius=12
           path: profile/stats.next.svg
           token: ${{ env.CARD_TOKEN }}
           fail_on_error: "true"
@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
         uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
         with:
-          options: user=${{ github.repository_owner }}&mode=daily&background=192b26&border=37544a&stroke=37544a&ring=78aee2&fire=f3c76d&currStreakNum=f3c76d&currStreakLabel=f3c76d&sideNums=e0ebe4&sideLabels=e0ebe4&dates=aac2b4&border_radius=12
+          options: user=${{ github.repository_owner }}&mode=daily&background=fff8d8&border=e4d494&stroke=e4d494&ring=a3c5f0&fire=87ad72&currStreakNum=344735&currStreakLabel=344735&sideNums=364f67&sideLabels=364f67&dates=506246&border_radius=12
           path: profile/streak.next.svg
           token: ${{ env.CARD_TOKEN }}
 
