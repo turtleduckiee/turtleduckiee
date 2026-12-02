@@ -1,15 +1,15 @@
 
       <svg
-        width="304"
+        width="495"
         height="195"
-        viewBox="0 0 304 195"
+        viewBox="0 0 495 195"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-labelledby="descId"
       >
         <title id="titleId">GitHub activity, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 24, Total Commits  : 3576, Total PRs: 661, Total Issues: 480, Contributed to (last year): 48</desc>
+        <desc id="descId">Total Stars Earned: 24, Total Commits  : 3579, Total PRs: 661, Total Issues: 480, Contributed to (last year): 48</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 81.91523086135814;
+        stroke-dashoffset: 81.90793459644775;
       }
     }
   
@@ -117,7 +117,7 @@
           rx="12"
           height="99%"
           stroke="#efe3bf"
-          width="303"
+          width="494"
           fill="#fffaf0"
           stroke-opacity="1"
         />
