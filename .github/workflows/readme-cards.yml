@@ -24,43 +24,49 @@ jobs:
       # to include private repos. Without it, only public data is counted.
       CARD_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       # Each card step may fail on its own (e.g. API hiccup). When it does,
       # the previous SVG in the repo is kept instead of an error card.
       - name: Stats card
         continue-on-error: true
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&include_all_commits=true&count_private=true&theme=github_dark&hide_border=false
-          path: profile/stats.svg
-          token: ${{ env.CARD_TOKEN }}
-          fail_on_error: "true"
-
-      - name: Top languages card
-        continue-on-error: true
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&layout=compact&card_width=320&langs_count=5&theme=github_dark&hide_border=false
-          path: profile/top-langs.svg
+          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&include_all_commits=true&count_private=true&custom_title=GitHub%20activity&hide_rank=true&bg_color=192b26&title_color=f3c76d&text_color=e0ebe4&border_color=37544a&border_radius=12
+          path: profile/stats.next.svg
           token: ${{ env.CARD_TOKEN }}
           fail_on_error: "true"
 
       - name: Streak card
         continue-on-error: true
-        uses: DenverCoder1/github-readme-streak-stats@v1
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
         with:
-          options: user=${{ github.repository_owner }}&mode=daily&theme=github_dark&hide_border=false&border_radius=5
-          path: profile/streak.svg
+          options: user=${{ github.repository_owner }}&mode=daily&background=192b26&border=37544a&stroke=37544a&ring=78aee2&fire=f3c76d&currStreakNum=f3c76d&currStreakLabel=f3c76d&sideNums=e0ebe4&sideLabels=e0ebe4&dates=aac2b4&border_radius=12
+          path: profile/streak.next.svg
           token: ${{ env.CARD_TOKEN }}
 
       - name: Commit cards
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          expected = {"stats": "GitHub activity", "streak": "Current Streak"}
+          for card, label in expected.items():
+              pending = Path(f"profile/{card}.next.svg")
+              try:
+                  root = ElementTree.parse(pending).getroot()
+                  text = " ".join(root.itertext())
+                  if root.tag != "{http://www.w3.org/2000/svg}svg" or label not in text:
+                      raise ValueError("unexpected card content")
+                  pending.replace(Path(f"profile/{card}.svg"))
+              except (OSError, ElementTree.ParseError, ValueError) as error:
+                  print(f"::warning::{card} refresh failed, retaining the previous card ({error})")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg 2>/dev/null || true
+          git add profile/stats.svg profile/streak.svg
           git diff --cached --quiet && { echo "No card changes"; exit 0; }
           git commit -m "Update README cards"
           git push
