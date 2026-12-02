@@ -16,6 +16,16 @@ concurrency:
   group: readme-cards
   cancel-in-progress: true
 
+# Colours come from the profile picture:
+#   duck yellow f2c14e · headphone blue 6f9bd9 / 4a7fd0 · plant green 4f7a3f · cream d8d2c2 / fffaf0
+env:
+  STATS_BASE: hide_rank=true&show_icons=true&include_all_commits=true&count_private=true&role=OWNER,ORGANIZATION_MEMBER&custom_title=GitHub%20activity&border_radius=12
+  STATS_DARK: bg_color=161b22&border_color=30363d&title_color=f2c14e&text_color=d8d2c2&icon_color=6f9bd9
+  STATS_LIGHT: bg_color=fffaf0&border_color=efe3bf&title_color=4f7a3f&text_color=3d4a5c&icon_color=4a7fd0
+  STREAK_BASE: mode=daily&border_radius=12
+  STREAK_DARK: background=161b22&border=30363d&stroke=30363d&ring=6f9bd9&fire=f2c14e&currStreakNum=f2c14e&currStreakLabel=f2c14e&sideNums=d8d2c2&sideLabels=d8d2c2&dates=8b949e
+  STREAK_LIGHT: background=fffaf0&border=efe3bf&stroke=efe3bf&ring=4a7fd0&fire=f2b134&currStreakNum=4f7a3f&currStreakLabel=4f7a3f&sideNums=3d4a5c&sideLabels=3d4a5c&dates=7a8594
+
 jobs:
   cards:
     runs-on: ubuntu-latest
@@ -28,22 +38,40 @@ jobs:
 
       # Each card step may fail on its own (e.g. API hiccup). When it does,
       # the previous SVG in the repo is kept instead of an error card.
-      - name: Stats card
+      - name: Stats card (dark)
         continue-on-error: true
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER&include_all_commits=true&count_private=true&custom_title=GitHub%20activity&hide_rank=true&bg_color=fff8d8&title_color=344735&text_color=364f67&icon_color=6f9bc6&border_color=e4d494&border_radius=12
-          path: profile/activity.next.svg
+          options: username=${{ github.repository_owner }}&${{ env.STATS_BASE }}&${{ env.STATS_DARK }}
+          path: profile/activity-dark.next.svg
           token: ${{ env.CARD_TOKEN }}
           fail_on_error: "true"
 
-      - name: Streak card
+      - name: Stats card (light)
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&${{ env.STATS_BASE }}&${{ env.STATS_LIGHT }}
+          path: profile/activity-light.next.svg
+          token: ${{ env.CARD_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Streak card (dark)
         continue-on-error: true
         uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
         with:
-          options: user=${{ github.repository_owner }}&mode=daily&background=fff8d8&border=e4d494&stroke=e4d494&ring=a3c5f0&fire=87ad72&currStreakNum=344735&currStreakLabel=344735&sideNums=364f67&sideLabels=364f67&dates=506246&border_radius=12
-          path: profile/contribution-streak.next.svg
+          options: user=${{ github.repository_owner }}&${{ env.STREAK_BASE }}&${{ env.STREAK_DARK }}
+          path: profile/streak-dark.next.svg
+          token: ${{ env.CARD_TOKEN }}
+
+      - name: Streak card (light)
+        continue-on-error: true
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
+        with:
+          options: user=${{ github.repository_owner }}&${{ env.STREAK_BASE }}&${{ env.STREAK_LIGHT }}
+          path: profile/streak-light.next.svg
           token: ${{ env.CARD_TOKEN }}
 
       - name: Commit cards
@@ -52,7 +80,12 @@ jobs:
           from pathlib import Path
           from xml.etree import ElementTree
 
-          expected = {"activity": "GitHub activity", "contribution-streak": "Current Streak"}
+          expected = {
+              "activity-dark": "GitHub activity",
+              "activity-light": "GitHub activity",
+              "streak-dark": "Current Streak",
+              "streak-light": "Current Streak",
+          }
           for card, label in expected.items():
               pending = Path(f"profile/{card}.next.svg")
               try:
@@ -66,7 +99,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/activity.svg profile/contribution-streak.svg
+          git add profile/activity-dark.svg profile/activity-light.svg profile/streak-dark.svg profile/streak-light.svg
           git diff --cached --quiet && { echo "No card changes"; exit 0; }
           git commit -m "Update README cards"
           git push
