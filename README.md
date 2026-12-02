@@ -4,7 +4,7 @@
 
 🎧 headphones on 🌿 plants nearby ⌨️ building things, one slow keystroke at a time 💤
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html%2Ccss%2Cts%2Cnodejs%2Creact&theme=dark"><img src="https://skillicons.dev/icons?i=html%2Ccss%2Cts%2Cnodejs%2Creact&theme=light" height="40" alt="HTML, CSS, TypeScript, Node.js, React"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html%2Ccss%2Cts%2Cnodejs%2Creact&theme=dark"><img src="https://skillicons.dev/icons?i=html%2Ccss%2Cts%2Cnodejs%2Creact&theme=light" height="40" alt="HTML, CSS, TypeScript, Node.js, React"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/claude-dark.svg"><img src="./profile/claude-light.svg" height="40" alt="Claude"></picture>
 
 ‧ ₊ ˚ 🌿 🎶 🌿 ˚ ₊ ‧
 
