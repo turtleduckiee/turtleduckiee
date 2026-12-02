@@ -4,7 +4,12 @@
 
 🎧 headphones on · 🌿 plants nearby · ⌨️ building things, one slow keystroke at a time
 
-<img src="https://skillicons.dev/icons?i=html,css,ts,nodejs,react" height="40" alt="HTML, CSS, TypeScript, Node.js, React" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html,css,ts,nodejs,react&theme=dark"><img src="https://skillicons.dev/icons?i=html,css,ts,nodejs,react&theme=light" height="40" alt="HTML, CSS, TypeScript, Node.js, React"></picture>
+
+<img src="./profile/divider.svg" width="320" alt="" />
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/activity-dark.svg"><img src="./profile/activity-light.svg" height="150" alt="GitHub activity for turtleduckiee"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/streak-dark.svg"><img src="./profile/streak-light.svg" height="150" alt="Contribution streak for turtleduckiee"></picture>
 
 <sub><i>eat. sleep. learn. · be humble. be true. · peace is an inside job.</i></sub>
 
