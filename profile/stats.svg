@@ -9,11 +9,11 @@
         aria-labelledby="descId"
       >
         <title id="titleId">GitHub activity, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 24, Total Commits  : 3572, Total PRs: 661, Total Issues: 480, Contributed to (last year): 48</desc>
+        <desc id="descId">Total Stars Earned: 24, Total Commits  : 3573, Total PRs: 661, Total Issues: 480, Contributed to (last year): 48</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #f3c76d;
+            fill: #344735;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +22,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #e0ebe4;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #364f67;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +33,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #e0ebe4;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #364f67;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +46,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #4c71f2;
+      fill: #6f9bc6;
       display: none;
     }
 
     .rank-circle-rim {
-      stroke: #f3c76d;
+      stroke: #344735;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #f3c76d;
+      stroke: #344735;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 81.92498284572211;
+        stroke-dashoffset: 81.92254231421062;
       }
     }
   
@@ -116,9 +116,9 @@
           y="0.5"
           rx="12"
           height="99%"
-          stroke="#37544a"
+          stroke="#e4d494"
           width="286"
-          fill="#192b26"
+          fill="#fff8d8"
           stroke-opacity="1"
         />
 
